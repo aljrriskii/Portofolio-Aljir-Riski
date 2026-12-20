@@ -171,7 +171,7 @@ export default function Home() {
         <img
           src="/images/ppp.jpg"
           alt="Hero Background"
-          className="absolute inset-0 h-full w-full object-cover object-right-top opacity-75 md:object-center md:opacity-80"
+          className="absolute inset-0 h-full w-full object-cover object-[86%_top] opacity-75 md:object-center md:opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-stone-950/55 via-stone-950/50 to-stone-950" />
 
