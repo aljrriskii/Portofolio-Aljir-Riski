@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Award, Briefcase, ExternalLink, FolderKanban, GraduationCap, LogOut, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import { supabase, type Certificate, type Education, type Experience, type Project } from '../lib/supabase'
@@ -730,11 +730,11 @@ export default function Admin() {
                     className="mt-1 w-full rounded-xl border border-amber-500/30 bg-stone-950 px-3.5 py-2 text-sm text-white outline-none focus:border-amber-500" />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-stone-300">Upload Foto Sertifikat</label>
+                  <label className="block text-xs font-medium text-stone-300">Upload Sertifikat (Gambar / PDF)</label>
                   <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-amber-500/30 bg-stone-950 px-3.5 py-3 text-xs text-stone-400 hover:border-amber-500">
                     <Upload className="h-4 w-4 text-amber-400" />
-                    <span className="truncate">{certFile ? certFile.name : 'Pilih foto sertifikat (JPG/PNG/WebP)...'}</span>
-                    <input type="file" accept="image/*" className="hidden" onChange={(e) => setCertFile(e.target.files?.[0] ?? null)} />
+                    <span className="truncate">{certFile ? certFile.name : 'Pilih file sertifikat (JPG/PNG/WebP/PDF)...'}</span>
+                    <input type="file" accept="image/*,application/pdf,.pdf" className="hidden" onChange={(e) => setCertFile(e.target.files?.[0] ?? null)} />
                   </label>
                 </div>
               </div>

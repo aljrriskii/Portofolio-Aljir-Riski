@@ -583,22 +583,44 @@ export default function Home() {
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-stone-900">
                     {cert.image_url ? (
-                      <>
-                        <img
-                          src={cert.image_url}
-                          alt={cert.name}
-                          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                        />
-                        <button
-                          onClick={() => setLightboxImg(cert.image_url)}
-                          className="absolute inset-0 flex items-center justify-center bg-stone-950/60 opacity-0 transition group-hover:opacity-100"
-                          aria-label="Preview Certificate"
-                        >
-                          <span className="rounded-full bg-amber-400 p-3 text-stone-950">
-                            <Plus className="h-5 w-5" />
-                          </span>
-                        </button>
-                      </>
+                      /\.pdf(\?|$)/i.test(cert.image_url) ? (
+                        <div className="relative h-full w-full">
+                          <iframe
+                            src={`${cert.image_url}#toolbar=0&navpanes=0&scrollbar=0`}
+                            title={cert.name}
+                            className="h-full w-full border-0"
+                          />
+                          <a
+                            href={cert.image_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="absolute inset-0 flex items-center justify-center bg-stone-950/40 opacity-0 transition group-hover:opacity-100"
+                            aria-label="Open PDF Certificate"
+                          >
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-2 text-xs font-semibold text-stone-950">
+                              <ExternalLink className="h-3.5 w-3.5" />
+                              Buka PDF
+                            </span>
+                          </a>
+                        </div>
+                      ) : (
+                        <>
+                          <img
+                            src={cert.image_url}
+                            alt={cert.name}
+                            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                          />
+                          <button
+                            onClick={() => setLightboxImg(cert.image_url)}
+                            className="absolute inset-0 flex items-center justify-center bg-stone-950/60 opacity-0 transition group-hover:opacity-100"
+                            aria-label="Preview Certificate"
+                          >
+                            <span className="rounded-full bg-amber-400 p-3 text-stone-950">
+                              <Plus className="h-5 w-5" />
+                            </span>
+                          </button>
+                        </>
+                      )
                     ) : (
                       <div className="flex h-full items-center justify-center text-stone-700">
                         <Award className="h-10 w-10" />
