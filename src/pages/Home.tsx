@@ -165,18 +165,20 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="hero"
-        className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20"
+        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden pt-28 pb-12 md:flex-row md:pt-20 md:pb-0"
       >
+        {/* Background fullscreen khusus desktop */}
         <img
           src="/images/ppp.jpg"
           alt="Hero Background"
-          className="absolute inset-0 h-full w-full object-cover object-[82%_top] opacity-80 md:object-center"
+          className="hidden md:block absolute inset-0 h-full w-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-950/30 via-stone-950/45 to-stone-950" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-b from-stone-950/20 via-stone-950/35 to-stone-950" />
 
+        {/* Teks + tombol (muncul di atas pada mobile, tengah pada desktop) */}
         <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="mb-4 inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1 text-xs font-medium text-amber-400">
-            Informatics Engineering Student Â· UIN Ar-Raniry
+            Informatics Engineering Student · UIN Ar-Raniry
           </p>
           <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
             Hi, I&apos;m M. Aljir Riski
@@ -222,6 +224,15 @@ export default function Home() {
               Instagram
             </a>
           </div>
+        </div>
+
+        {/* Foto utuh khusus mobile, diposisikan di bawah teks & tombol */}
+        <div className="relative z-10 mt-8 w-full max-w-md px-4 md:hidden">
+          <img
+            src="/images/ppp.jpg"
+            alt="M. Aljir Riski"
+            className="h-auto w-full rounded-2xl border border-stone-800/80 object-contain shadow-xl"
+          />
         </div>
       </section>
 
@@ -601,7 +612,7 @@ export default function Home() {
                     {(cert.issue_month || cert.issue_year) && (
                       <p className="mt-1.5 text-xs text-stone-400">
                         Issued {cert.issue_month} {cert.issue_year}
-                        {cert.expiration_year ? ` Â· Expires ${cert.expiration_month ?? ''} ${cert.expiration_year}` : ''}
+                        {cert.expiration_year ? ` · Expires ${cert.expiration_month ?? ''} ${cert.expiration_year}` : ''}
                       </p>
                     )}
                     {cert.credential_id && (
@@ -719,7 +730,7 @@ export default function Home() {
       <footer className="border-t border-stone-800 bg-stone-950">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:flex-row sm:px-6 sm:text-left">
           <p className="text-sm text-stone-400">
-            Â© {new Date().getFullYear()} <strong className="text-white">M. Aljir Riski</strong>. All Rights Reserved.
+            © {new Date().getFullYear()} <strong className="text-white">M. Aljir Riski</strong>. All Rights Reserved.
           </p>
           <div className="flex items-center gap-5 text-sm text-stone-400">
             <a href="https://github.com/aljrriskii" target="_blank" rel="noreferrer" className="hover:text-amber-400">
