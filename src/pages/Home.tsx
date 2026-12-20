@@ -165,7 +165,7 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="hero"
-        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden pt-28 pb-12 md:flex-row md:pt-20 md:pb-0"
+        className="relative flex min-h-screen flex-col items-center justify-start overflow-hidden pt-24 pb-12 md:flex-row md:justify-center md:pt-20 md:pb-0"
       >
         {/* Background fullscreen khusus desktop */}
         <img
