@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import {
   ArrowUp,
   Award,
@@ -165,14 +165,24 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="hero"
-        className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20"
+        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden pt-24 pb-16 md:flex-row md:pt-20 md:pb-0"
       >
+        {/* Background fullscreen khusus desktop */}
         <img
           src="/images/ppp.jpg"
           alt="Hero Background"
-          className="absolute inset-0 h-full w-full object-cover opacity-80"
+          className="hidden md:block absolute inset-0 h-full w-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-950/20 via-stone-950/35 to-stone-950" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-b from-stone-950/20 via-stone-950/35 to-stone-950" />
+
+        {/* Foto utuh khusus mobile (tanpa crop) */}
+        <div className="relative z-10 mb-6 w-full max-w-md px-4 md:hidden">
+          <img
+            src="/images/ppp.jpg"
+            alt="M. Aljir Riski"
+            className="h-auto w-full rounded-2xl border border-stone-800/80 object-contain shadow-xl"
+          />
+        </div>
 
         <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="mb-4 inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1 text-xs font-medium text-amber-400">
