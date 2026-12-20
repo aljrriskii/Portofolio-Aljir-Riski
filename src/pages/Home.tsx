@@ -576,21 +576,18 @@ export default function Home() {
                   <div className="relative aspect-video w-full overflow-hidden bg-stone-900">
                     {cert.image_url ? (
                       /\.pdf(\?|$)/i.test(cert.image_url) ? (
-                        <a
-                          href={cert.image_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="relative flex h-full w-full items-center justify-center bg-white"
-                          aria-label={`Buka PDF ${cert.name}`}
-                        >
+                        <div className="relative flex h-full w-full items-center justify-center bg-white">
                           <PdfThumbnail url={cert.image_url} title={cert.name} />
-                          <span className="absolute inset-0 flex items-center justify-center bg-stone-950/50 opacity-0 transition group-hover:opacity-100">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-2 text-xs font-semibold text-stone-950">
-                              <ExternalLink className="h-3.5 w-3.5" />
-                              Buka PDF
+                          <button
+                            onClick={() => setLightboxImg(cert.image_url)}
+                            className="absolute inset-0 flex items-center justify-center bg-stone-950/60 opacity-0 transition group-hover:opacity-100"
+                            aria-label="Preview Certificate"
+                          >
+                            <span className="rounded-full bg-amber-400 p-3 text-stone-950">
+                              <Plus className="h-5 w-5" />
                             </span>
-                          </span>
-                        </a>
+                          </button>
+                        </div>
                       ) : (
                         <>
                           <img
@@ -769,11 +766,17 @@ export default function Home() {
           >
             <X className="h-6 w-6" />
           </button>
-          <img
-            src={lightboxImg}
-            alt="Preview"
-            className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl"
-          />
+          {/\.pdf(\?|$)/i.test(lightboxImg) ? (
+            <div className="max-h-[85vh] w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl">
+              <PdfThumbnail url={lightboxImg} title="Preview Sertifikat" />
+            </div>
+          ) : (
+            <img
+              src={lightboxImg}
+              alt="Preview"
+              className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl"
+            />
+          )}
         </div>
       )}
 
