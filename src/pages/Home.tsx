@@ -165,25 +165,25 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="hero"
-        className="relative flex min-h-screen flex-col items-center justify-start overflow-hidden pt-24 pb-12 md:flex-row md:justify-center md:pt-20 md:pb-0"
+        className="relative flex min-h-[85vh] items-center justify-center overflow-hidden pt-20 md:min-h-screen"
       >
-        {/* Background fullscreen khusus desktop */}
+        {/* Background banner untuk mobile & desktop */}
         <img
           src="/images/ppp.jpg"
           alt="Hero Background"
-          className="hidden md:block absolute inset-0 h-full w-full object-cover opacity-80"
+          className="absolute inset-0 h-full w-full object-cover object-right-top opacity-75 md:object-center md:opacity-80"
         />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-b from-stone-950/20 via-stone-950/35 to-stone-950" />
+        <div className="absolute inset-0 bg-gradient-to-b from-stone-950/55 via-stone-950/50 to-stone-950" />
 
-        {/* Teks + tombol (muncul di atas pada mobile, tengah pada desktop) */}
+        {/* Teks + tombol di atas banner */}
         <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <p className="mb-4 inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1 text-xs font-medium text-amber-400">
+          <p className="mb-4 inline-block rounded-full border border-amber-500/30 bg-stone-950/60 px-4 py-1 text-xs font-medium text-amber-400 backdrop-blur-sm">
             Informatics Engineering Student · UIN Ar-Raniry
           </p>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow sm:text-6xl">
             Hi, I&apos;m M. Aljir Riski
           </h1>
-          <p className="mt-4 text-lg text-stone-300 sm:text-2xl">
+          <p className="mt-4 text-lg text-stone-200 sm:text-2xl">
             I&apos;m a{' '}
             <span className="border-b-2 border-amber-400 font-semibold text-amber-400">
               {TYPED_WORDS[wordIdx].slice(0, subIdx)}
@@ -202,7 +202,7 @@ export default function Home() {
               href="https://github.com/aljrriskii"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-500/30 bg-stone-900/60 px-5 py-2.5 text-sm font-medium text-stone-200 transition hover:border-amber-400"
+              className="inline-flex items-center gap-2 rounded-xl border border-amber-500/30 bg-stone-900/70 px-5 py-2.5 text-sm font-medium text-stone-200 backdrop-blur-sm transition hover:border-amber-400"
             >
               <GitBranch className="h-4 w-4" />
               GitHub
@@ -211,7 +211,7 @@ export default function Home() {
               href="https://www.linkedin.com/in/aljirriski/"
               target="_blank"
               rel="noreferrer"
-              className="rounded-xl border border-amber-500/30 bg-stone-900/60 px-5 py-2.5 text-sm font-medium text-stone-200 transition hover:border-amber-400"
+              className="rounded-xl border border-amber-500/30 bg-stone-900/70 px-5 py-2.5 text-sm font-medium text-stone-200 backdrop-blur-sm transition hover:border-amber-400"
             >
               LinkedIn
             </a>
@@ -219,20 +219,11 @@ export default function Home() {
               href="https://www.instagram.com/aljrriskii/"
               target="_blank"
               rel="noreferrer"
-              className="rounded-xl border border-amber-500/30 bg-stone-900/60 px-5 py-2.5 text-sm font-medium text-stone-200 transition hover:border-amber-400"
+              className="rounded-xl border border-amber-500/30 bg-stone-900/70 px-5 py-2.5 text-sm font-medium text-stone-200 backdrop-blur-sm transition hover:border-amber-400"
             >
               Instagram
             </a>
           </div>
-        </div>
-
-        {/* Foto utuh khusus mobile, diposisikan di bawah teks & tombol */}
-        <div className="relative z-10 mt-8 w-full max-w-md px-4 md:hidden">
-          <img
-            src="/images/ppp.jpg"
-            alt="M. Aljir Riski"
-            className="h-auto w-full rounded-2xl border border-stone-800/80 object-contain shadow-xl"
-          />
         </div>
       </section>
 
