@@ -575,31 +575,29 @@ export default function Home() {
                   <div className="relative aspect-video w-full overflow-hidden bg-stone-900">
                     {cert.image_url ? (
                       /\.pdf(\?|$)/i.test(cert.image_url) ? (
-                        <div className="relative h-full w-full">
-                          <iframe
-                            src={`${cert.image_url}#toolbar=0&navpanes=0&scrollbar=0`}
-                            title={cert.name}
-                            className="h-full w-full border-0"
-                          />
-                          <a
-                            href={cert.image_url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="absolute inset-0 flex items-center justify-center bg-stone-950/40 opacity-0 transition group-hover:opacity-100"
-                            aria-label="Open PDF Certificate"
-                          >
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-2 text-xs font-semibold text-stone-950">
-                              <ExternalLink className="h-3.5 w-3.5" />
-                              Buka PDF
-                            </span>
-                          </a>
-                        </div>
+                        <a
+                          href={cert.image_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex h-full w-full flex-col items-center justify-center gap-3 bg-stone-900 p-4 text-center transition hover:bg-stone-800/80"
+                        >
+                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
+                            <Award className="h-6 w-6" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-semibold text-white">Sertifikat PDF</p>
+                            <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-amber-400">
+                              <ExternalLink className="h-3 w-3" />
+                              Ketuk untuk membuka
+                            </p>
+                          </div>
+                        </a>
                       ) : (
                         <>
                           <img
                             src={cert.image_url}
                             alt={cert.name}
-                            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
                           />
                           <button
                             onClick={() => setLightboxImg(cert.image_url)}
